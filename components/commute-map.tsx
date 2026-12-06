@@ -214,21 +214,26 @@ function MapCamera({
       if (changedPitchMode) map.easeTo({ ...camera, duration });
       return;
     }
+
     const points = [
       ...drawing.lines.flatMap((route) =>
         route.lines.flatMap((line) => line.coordinates),
       ),
       ...drawing.markers.map(({ stop }) => stopPosition(stop)),
     ];
+
     if (!points.length) return;
+
     const sw: Position = [...points[0]];
     const ne: Position = [...points[0]];
+
     for (const [lng, lat] of points) {
       sw[0] = Math.min(sw[0], lng);
       sw[1] = Math.min(sw[1], lat);
       ne[0] = Math.max(ne[0], lng);
       ne[1] = Math.max(ne[1], lat);
     }
+
     map.fitBounds([sw, ne], {
       ...camera,
       padding: 47,
@@ -265,7 +270,9 @@ function RouteSketch({ drawing }: { drawing: Drawing }) {
     ),
     ...drawing.markers.map(({ stop }) => stopPosition(stop)),
   ];
+
   if (!points.length) return null;
+
   const minX = Math.min(...points.map((p) => p[0]));
   const minY = Math.min(...points.map((p) => p[1]));
   const scale = Math.min(
@@ -274,6 +281,7 @@ function RouteSketch({ drawing }: { drawing: Drawing }) {
   );
   const x = (lng: number) => 28 + (lng - minX) * scale;
   const y = (lat: number) => 296 - (lat - minY) * scale;
+
   return (
     <div className="map-sketch">
       <p role="status">
@@ -360,6 +368,7 @@ export default function CommuteMap({
     }),
     [drawing],
   );
+
   return (
     <MapBoundary
       fallback={<RouteSketch drawing={drawing} />}
