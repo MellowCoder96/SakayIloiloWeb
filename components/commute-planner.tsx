@@ -263,7 +263,7 @@ export function CommutePlanner() {
   const [playing, setPlaying] = useState(false);
   const [fitRequest, setFitRequest] = useState(0);
   const [mapAvailable, setMapAvailable] = useState(true);
-  const [basemap, setBasemap] = useState<Basemap>("osm");
+  const [basemap, setBasemap] = useState<Basemap>("osm-3d");
   const shell = useRef<HTMLDivElement>(null);
   const results = useRef<HTMLElement>(null);
 
@@ -669,7 +669,10 @@ export function CommutePlanner() {
                           : "All mapped routes"}
                       </SelectValue>
                     </SelectTrigger>
-                    <SelectContent alignItemWithTrigger={false}>
+                    <SelectContent
+                      alignItemWithTrigger={false}
+                      className="w-fit"
+                    >
                       <SelectItem value="all">All mapped routes</SelectItem>
                       {routes.map((route) => (
                         <SelectItem key={route.id} value={String(route.id)}>
@@ -699,7 +702,10 @@ export function CommutePlanner() {
                             : "Toward " + selectedRoute.trips[direction][0]}
                         </SelectValue>
                       </SelectTrigger>
-                      <SelectContent alignItemWithTrigger={false} className="w-min">
+                      <SelectContent
+                        alignItemWithTrigger={false}
+                        className="w-fit"
+                      >
                         <SelectItem value="both">Both directions</SelectItem>
                         {selectedRoute.trips.map(([heading], index) => (
                           <SelectItem key={heading} value={String(index)}>
