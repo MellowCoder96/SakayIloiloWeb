@@ -76,6 +76,7 @@ import {
   routeSource,
   tripDrawing,
 } from "@/lib/map-data";
+import Image from "next/image";
 
 const CommuteMap = dynamic(() => import("@/components/commute-map"), {
   ssr: false,
@@ -372,7 +373,12 @@ export function CommutePlanner() {
         <div className="wrap top-inner">
           <a className="brand" href="#top">
             <span className="brand-icon">
-              <BusFront />
+              <Image
+                src="/icon.jpg"
+                alt="sakay_iloilo_logo"
+                width={40}
+                height={40}
+              />
             </span>
             Sakay <b>Iloilo</b>
           </a>
