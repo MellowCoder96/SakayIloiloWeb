@@ -1042,6 +1042,8 @@ export function CommutePlanner({ onReady }: { onReady: () => void }) {
               drawing={drawing}
               playing={playing && showMotion}
               fitRequest={fitRequest}
+              selectedFrom={from}
+              selectedTo={to}
               userPins={userPins}
               placingPin={placingPin}
               onPlacePin={openNewPin}
@@ -1096,6 +1098,25 @@ export function CommutePlanner({ onReady }: { onReady: () => void }) {
                     ))}
                 </ol>
               )}
+              <div
+                className="landmark-pin-guide"
+                role="group"
+                aria-label="Landmark pin guide"
+              >
+                <span className="landmark-pin-guide-item">
+                  <MapPin aria-hidden="true" /> Landmarks
+                </span>
+                <span className="landmark-pin-guide-item from">
+                  <MapPin aria-hidden="true" /> From
+                </span>
+                <span className="landmark-pin-guide-item to">
+                  <MapPin aria-hidden="true" /> To
+                </span>
+                <p>
+                  Click a landmark pin to view its name, area, and photo. Use
+                  the selectors above to plan a ride.
+                </p>
+              </div>
               <p>
                 Paths are approximate. Confirm the signboard and loading area
                 with the driver.
