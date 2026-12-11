@@ -1,6 +1,6 @@
 # Sakay Iloilo
 
-Sakay Iloilo helps commuters, students, tourists, and first-time riders figure out which jeepney or shuttle to take around Iloilo City, Philippines. [Open Sakay Iloilo](https://sakay-iloilo.arcaneecho4.chatgpt.site/)
+Sakay Iloilo helps commuters, students, tourists, and first-time riders figure out which jeepney or shuttle to take around Iloilo City, Philippines. [Open Sakay Iloilo](https://sakay-iloilo-ten.vercel.app/)
 
 ## About
 
