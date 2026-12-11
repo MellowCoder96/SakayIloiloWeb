@@ -29,7 +29,7 @@ import {
   useMemo,
   useRef,
   useState,
-  type FormEvent,
+  type ChangeEvent,
 } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -385,7 +385,7 @@ export function CommutePlanner({ onReady }: { onReady: () => void }) {
   const [mapAvailable, setMapAvailable] = useState(true);
   const [mapReady, setMapReady] = useState(false);
   const markMapReady = useCallback(() => setMapReady(true), []);
-  const [basemap, setBasemap] = useState<Basemap>("osm");
+  const [basemap, setBasemap] = useState<Basemap>("osm-3d");
   const [userPins, setUserPins] = useState<UserMapPin[]>([]);
   const [pinsReady, setPinsReady] = useState(false);
   const [pinError, setPinError] = useState("");
@@ -555,7 +555,7 @@ export function CommutePlanner({ onReady }: { onReady: () => void }) {
     setPinFormError("");
   }
 
-  function savePin(event: FormEvent<HTMLFormElement>) {
+  function savePin(event: ChangeEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!pinDraft) return;
     const text = pinText.trim();
@@ -619,7 +619,7 @@ export function CommutePlanner({ onReady }: { onReady: () => void }) {
     setMode(options.length ? "trip" : "explore");
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: ChangeEvent<HTMLFormElement>) {
     event.preventDefault();
     plan(from, to);
   }
@@ -947,7 +947,10 @@ export function CommutePlanner({ onReady }: { onReady: () => void }) {
                           : "All mapped routes"}
                       </SelectValue>
                     </SelectTrigger>
-                    <SelectContent alignItemWithTrigger={false}>
+                    <SelectContent
+                      className="w-min"
+                      alignItemWithTrigger={false}
+                    >
                       <SelectItem value="all">All mapped routes</SelectItem>
                       {routes.map((route) => (
                         <SelectItem key={route.id} value={String(route.id)}>
@@ -977,7 +980,10 @@ export function CommutePlanner({ onReady }: { onReady: () => void }) {
                             : "Toward " + selectedRoute.trips[direction][0]}
                         </SelectValue>
                       </SelectTrigger>
-                      <SelectContent alignItemWithTrigger={false}>
+                      <SelectContent
+                        className="w-min"
+                        alignItemWithTrigger={false}
+                      >
                         <SelectItem value="both">Both directions</SelectItem>
                         {selectedRoute.trips.map(([heading], index) => (
                           <SelectItem key={heading} value={String(index)}>
