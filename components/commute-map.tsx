@@ -30,6 +30,7 @@ type MapPanelProps = {
   onEditPin: (pin: UserMapPin) => void;
   onRemovePin: (id: string) => void;
   onRoutePick?: (route: Route) => void;
+  onReady: () => void;
   onUnavailable: () => void;
 };
 type LineProperties = {
@@ -240,6 +241,16 @@ function UserPinLayer({
   });
 }
 
+function MapReadySignal({ onReady }: { onReady: () => void }) {
+  const { isLoaded } = useMap();
+
+  useEffect(() => {
+    if (isLoaded) onReady();
+  }, [isLoaded, onReady]);
+
+  return null;
+}
+
 function MapCamera({
   drawing,
   request,
@@ -428,6 +439,7 @@ export default function CommuteMap({
   onEditPin,
   onRemovePin,
   onRoutePick,
+  onReady,
   onUnavailable,
 }: MapPanelProps) {
   const data = useMemo<FeatureCollection<LineString, LineProperties>>(
@@ -472,6 +484,7 @@ export default function CommuteMap({
             showCompass={basemap === "osm-3d"}
             showFullscreen
           />
+          <MapReadySignal onReady={onReady} />
           <RouteLayers
             data={data}
             playing={playing}
