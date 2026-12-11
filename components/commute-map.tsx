@@ -1,5 +1,3 @@
-"use client";
-
 import { Component, useEffect, useMemo, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import type { FeatureCollection, LineString } from "geojson";
@@ -215,7 +213,12 @@ function UserPinLayer({
   return pins.map((pin) => {
     const Icon = userPinIcons[pin.type];
     return (
-      <MapMarker key={pin.id} longitude={pin.longitude} latitude={pin.latitude} anchor="bottom">
+      <MapMarker
+        key={pin.id}
+        longitude={pin.longitude}
+        latitude={pin.latitude}
+        anchor="bottom"
+      >
         <MarkerContent>
           <button
             type="button"
@@ -230,8 +233,22 @@ function UserPinLayer({
           <div className="personal-pin-popup">
             <strong>{pin.text}</strong>
             <div className="personal-pin-popup-actions">
-              <Button type="button" size="xs" variant="outline" onClick={() => onEditPin(pin)}>Edit</Button>
-              <Button type="button" size="xs" variant="destructive" onClick={() => onRemovePin(pin.id)}>Remove</Button>
+              <Button
+                type="button"
+                size="xs"
+                variant="outline"
+                onClick={() => onEditPin(pin)}
+              >
+                Edit
+              </Button>
+              <Button
+                type="button"
+                size="xs"
+                variant="destructive"
+                onClick={() => onRemovePin(pin.id)}
+              >
+                Remove
+              </Button>
             </div>
           </div>
         </MarkerPopup>
