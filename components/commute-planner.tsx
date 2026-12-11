@@ -1,12 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-<<<<<<< HEAD
-import { ArrowDownUp, ArrowRight, Bookmark, BookOpen, BusFront, Check, ChevronsUpDown, CircleDot, ExternalLink, LocateFixed, MapPin, Maximize, Navigation, Pause, Play, Route as RouteIcon, Search, Star, X } from "lucide-react";
-=======
 import {
   ArrowDownUp,
   ArrowRight,
+  Bookmark,
   BookOpen,
   BusFront,
   Check,
@@ -21,8 +19,9 @@ import {
   Play,
   Route as RouteIcon,
   Search,
+  Star,
+  X,
 } from "lucide-react";
->>>>>>> 178e8e12a1e7bc1068f84551a354c5f5ddcc5060
 import gsap from "gsap";
 import {
   useCallback,
@@ -35,13 +34,14 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-<<<<<<< HEAD
-import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-=======
 import {
   Command,
   CommandEmpty,
@@ -61,7 +61,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
->>>>>>> 178e8e12a1e7bc1068f84551a354c5f5ddcc5060
 import { MapLoading } from "@/components/map-loading";
 import { JeepneyDirectory } from "@/components/jeepney-directory";
 import {
@@ -75,15 +74,6 @@ import {
   type Stop,
 } from "@/lib/transit";
 import { basemaps, type Basemap } from "@/lib/basemaps";
-<<<<<<< HEAD
-import { jeepneyDirectory, jeepneyNumber, jeepneySource } from "@/lib/jeepney-directory";
-import { landmarkMap, networkDrawing, routeColor, routeLabel, routeSource, tripDrawing } from "@/lib/map-data";
-import { estimateTrip } from "@/lib/trip-estimates";
-import {
-  isUserMapPin, maxPinTextLength, maxUserPins, userPinTypes, userPinsStorageKey,
-  type PinCoordinates, type UserMapPin, type UserPinType,
-} from "@/lib/map-pins";
-=======
 import {
   jeepneyDirectory,
   jeepneyNumber,
@@ -98,7 +88,17 @@ import {
   tripDrawing,
 } from "@/lib/map-data";
 import Image from "next/image";
->>>>>>> 178e8e12a1e7bc1068f84551a354c5f5ddcc5060
+import {
+  isUserMapPin,
+  maxPinTextLength,
+  maxUserPins,
+  userPinTypes,
+  userPinsStorageKey,
+  type PinCoordinates,
+  type UserMapPin,
+  type UserPinType,
+} from "@/lib/map-pins";
+import { estimateTrip } from "@/lib/trip-estimates";
 
 const CommuteMap = dynamic(() => import("@/components/commute-map"), {
   ssr: false,
@@ -113,16 +113,12 @@ const places = (Object.keys(stops) as Stop[]).sort((a, b) =>
   nameOf(a).localeCompare(nameOf(b)),
 );
 const popularStops: Stop[] = ["sm", "jaro", "molo", "festive"];
-<<<<<<< HEAD
-const modeItems = [{ value: "explore", label: "Explore routes" }, { value: "trip", label: "Your trip" }];
-const userPinIcons = { place: MapPin, favorite: Star, bookmark: Bookmark };
-type PinDraft = PinCoordinates & { id?: string };
-=======
 const modeItems = [
   { value: "explore", label: "Explore routes" },
   { value: "trip", label: "Your trip" },
 ];
->>>>>>> 178e8e12a1e7bc1068f84551a354c5f5ddcc5060
+const userPinIcons = { place: MapPin, favorite: Star, bookmark: Bookmark };
+type PinDraft = PinCoordinates & { id?: string };
 
 function LandmarkPicker({
   label,
@@ -270,61 +266,93 @@ function TripEstimates({ rides }: { rides: Ride[] }) {
     () => estimateTrip(rides, applyDiscount),
     [rides, applyDiscount],
   );
-  const hasJeepneyFare = estimate.traditionalFare !== null
-    && estimate.modernizedFare !== null;
+  const hasJeepneyFare =
+    estimate.traditionalFare !== null && estimate.modernizedFare !== null;
 
-  return <section className="trip-estimates" aria-label="Fare and travel-time estimates">
-    <div className="trip-estimates-heading">
-      <div>
-        <h4>Fare &amp; travel-time estimate</h4>
-        <p>Approximate · per passenger</p>
+  return (
+    <section
+      className="trip-estimates"
+      aria-label="Fare and travel-time estimates"
+    >
+      <div className="trip-estimates-heading">
+        <div>
+          <h4>Fare &amp; travel-time estimate</h4>
+          <p>Approximate · per passenger</p>
+        </div>
+        <span className="estimate-tag">ESTIMATE</span>
       </div>
-      <span className="estimate-tag">ESTIMATE</span>
-    </div>
-    <div className="trip-estimate-metrics">
-      <div><span>Travel time</span><strong>{estimate.minMinutes}–{estimate.maxMinutes} min</strong></div>
-      <div><span>Road distance</span><strong>~{estimate.distanceKm.toFixed(1)} km</strong></div>
-    </div>
-    {estimate.traditionalFare !== null && estimate.modernizedFare !== null ? <>
-      <div className="fare-estimate-heading">
-        <strong>{estimate.unpricedRideCount ? "Jeepney fare portion" : "Estimated jeepney fare"}</strong>
-        {rides.length > 1 && <span>Each boarding is charged separately</span>}
+      <div className="trip-estimate-metrics">
+        <div>
+          <span>Travel time</span>
+          <strong>
+            {estimate.minMinutes}–{estimate.maxMinutes} min
+          </strong>
+        </div>
+        <div>
+          <span>Road distance</span>
+          <strong>~{estimate.distanceKm.toFixed(1)} km</strong>
+        </div>
       </div>
-      <div className="fare-estimate-options">
-        <div><span>Traditional jeepney</span><strong>₱{estimate.traditionalFare.toFixed(2)}</strong></div>
-        <div><span>Modernized jeepney</span><strong>₱{estimate.modernizedFare.toFixed(2)}</strong></div>
-      </div>
-      {estimate.unpricedRideCount > 0 && (
+      {estimate.traditionalFare !== null && estimate.modernizedFare !== null ? (
+        <>
+          <div className="fare-estimate-heading">
+            <strong>
+              {estimate.unpricedRideCount
+                ? "Jeepney fare portion"
+                : "Estimated jeepney fare"}
+            </strong>
+            {rides.length > 1 && (
+              <span>Each boarding is charged separately</span>
+            )}
+          </div>
+          <div className="fare-estimate-options">
+            <div>
+              <span>Traditional jeepney</span>
+              <strong>₱{estimate.traditionalFare.toFixed(2)}</strong>
+            </div>
+            <div>
+              <span>Modernized jeepney</span>
+              <strong>₱{estimate.modernizedFare.toFixed(2)}</strong>
+            </div>
+          </div>
+          {estimate.unpricedRideCount > 0 && (
+            <p className="unpriced-fare">
+              Airport shuttle fare is not included. Confirm it with the
+              dispatcher.
+            </p>
+          )}
+          <label className="discount-toggle">
+            <input
+              type="checkbox"
+              checked={applyDiscount}
+              onChange={(event) => setApplyDiscount(event.target.checked)}
+            />
+            Apply 20% statutory discount (student, senior citizen, or PWD)
+          </label>
+        </>
+      ) : (
         <p className="unpriced-fare">
-          Airport shuttle fare is not included. Confirm it with the dispatcher.
+          Airport shuttle fare varies by operator and is not included. Confirm
+          it with the dispatcher.
         </p>
       )}
-      <label className="discount-toggle">
-        <input
-          type="checkbox"
-          checked={applyDiscount}
-          onChange={(event) => setApplyDiscount(event.target.checked)}
-        />
-        Apply 20% statutory discount (student, senior citizen, or PWD)
-      </label>
-    </> : (
-      <p className="unpriced-fare">
-        Airport shuttle fare varies by operator and is not included. Confirm it with the dispatcher.
+      <p className="trip-estimate-note">
+        {hasJeepneyFare && (
+          <>
+            Fares use the current ₱13/₱15 base rates in the supplied table; the
+            ₱14/₱17 increase marked suspended is not applied. Each succeeding km
+            costs ₱1.80/₱2.20, with partial kilometres rounded up.{" "}
+          </>
+        )}
+        Time uses mapped route distance at 10–15 km/h for jeepneys and 22–32
+        km/h for shuttle vans, plus a 5–15 minute wait allowance per jeepney
+        boarding. Shuttle dispatch waits and live traffic are not included.
+        {estimate.hasApproximateDistance &&
+          " Some road segments use an approximate distance."}{" "}
+        Confirm the fare and wait with the operator.
       </p>
-    )}
-    <p className="trip-estimate-note">
-      {hasJeepneyFare && <>
-        Fares use the current ₱13/₱15 base rates in the supplied table; the
-        ₱14/₱17 increase marked suspended is not applied. Each succeeding km
-        costs ₱1.80/₱2.20, with partial kilometres rounded up.{" "}
-      </>}
-      Time uses mapped route distance at 10–15 km/h for jeepneys and 22–32 km/h
-      for shuttle vans, plus a 5–15 minute wait allowance per jeepney boarding.
-      Shuttle dispatch waits and live traffic are not included.
-      {estimate.hasApproximateDistance && " Some road segments use an approximate distance."}
-      {" "}Confirm the fare and wait with the operator.
-    </p>
-  </section>;
+    </section>
+  );
 }
 
 type Trip = { from: Stop; to: Stop; options: Ride[][] };
@@ -355,7 +383,6 @@ export function CommutePlanner() {
   const [playing, setPlaying] = useState(false);
   const [fitRequest, setFitRequest] = useState(0);
   const [mapAvailable, setMapAvailable] = useState(true);
-<<<<<<< HEAD
   const [basemap, setBasemap] = useState<Basemap>("osm");
   const [userPins, setUserPins] = useState<UserMapPin[]>([]);
   const [pinsReady, setPinsReady] = useState(false);
@@ -365,9 +392,6 @@ export function CommutePlanner() {
   const [pinDraft, setPinDraft] = useState<PinDraft | null>(null);
   const [pinType, setPinType] = useState<UserPinType>("place");
   const [pinText, setPinText] = useState("");
-=======
-  const [basemap, setBasemap] = useState<Basemap>("osm-3d");
->>>>>>> 178e8e12a1e7bc1068f84551a354c5f5ddcc5060
   const shell = useRef<HTMLDivElement>(null);
   const results = useRef<HTMLElement>(null);
 
@@ -376,15 +400,20 @@ export function CommutePlanner() {
       const saved = window.localStorage.getItem(userPinsStorageKey);
       if (saved) {
         const parsed: unknown = JSON.parse(saved);
-        if (!Array.isArray(parsed)) throw new Error("Saved pins must be a list.");
+        if (!Array.isArray(parsed))
+          throw new Error("Saved pins must be a list.");
         const validPins = parsed.filter(isUserMapPin);
         setUserPins(validPins.slice(0, maxUserPins));
         if (validPins.length !== parsed.length || parsed.length > maxUserPins) {
-          setPinError("Some saved pins were skipped because they were invalid or exceeded the 50-pin limit.");
+          setPinError(
+            "Some saved pins were skipped because they were invalid or exceeded the 50-pin limit.",
+          );
         }
       }
     } catch {
-      setPinError("Saved pins could not be loaded from this browser. Check browser storage and reload to try again.");
+      setPinError(
+        "Saved pins could not be loaded from this browser. Check browser storage and reload to try again.",
+      );
     } finally {
       setPinsReady(true);
     }
@@ -449,7 +478,6 @@ export function CommutePlanner() {
     setDirection(null);
   }, []);
 
-<<<<<<< HEAD
   const persistPins = useCallback((nextPins: UserMapPin[]) => {
     try {
       window.localStorage.setItem(userPinsStorageKey, JSON.stringify(nextPins));
@@ -457,34 +485,48 @@ export function CommutePlanner() {
       setPinError("");
       return true;
     } catch {
-      setPinError("Map pins could not be saved. Check browser storage and try again.");
+      setPinError(
+        "Map pins could not be saved. Check browser storage and try again.",
+      );
       return false;
     }
   }, []);
 
-  const openNewPin = useCallback(({ longitude, latitude }: PinCoordinates) => {
-    if (userPins.length >= maxUserPins) {
-      setPinError("You have reached the 50-pin limit. Remove a saved pin before adding another.");
+  const openNewPin = useCallback(
+    ({ longitude, latitude }: PinCoordinates) => {
+      if (userPins.length >= maxUserPins) {
+        setPinError(
+          "You have reached the 50-pin limit. Remove a saved pin before adding another.",
+        );
+        setPlacingPin(false);
+        return;
+      }
+      setPinDraft({ longitude, latitude });
+      setPinText("");
+      setPinFormError("");
       setPlacingPin(false);
-      return;
-    }
-    setPinDraft({ longitude, latitude });
-    setPinText("");
-    setPinFormError("");
-    setPlacingPin(false);
-  }, [userPins.length]);
+    },
+    [userPins.length],
+  );
 
   const openExistingPin = useCallback((pin: UserMapPin) => {
-    setPinDraft({ id: pin.id, longitude: pin.longitude, latitude: pin.latitude });
+    setPinDraft({
+      id: pin.id,
+      longitude: pin.longitude,
+      latitude: pin.latitude,
+    });
     setPinType(pin.type);
     setPinText(pin.text);
     setPinFormError("");
     setPlacingPin(false);
   }, []);
 
-  const removePin = useCallback((id: string) => {
-    persistPins(userPins.filter((pin) => pin.id !== id));
-  }, [userPins, persistPins]);
+  const removePin = useCallback(
+    (id: string) => {
+      persistPins(userPins.filter((pin) => pin.id !== id));
+    },
+    [userPins, persistPins],
+  );
 
   function togglePinPlacement() {
     if (placingPin) {
@@ -492,7 +534,9 @@ export function CommutePlanner() {
       return;
     }
     if (userPins.length >= maxUserPins) {
-      setPinError("You have reached the 50-pin limit. Remove a saved pin before adding another.");
+      setPinError(
+        "You have reached the 50-pin limit. Remove a saved pin before adding another.",
+      );
       return;
     }
     setPinError("");
@@ -518,11 +562,15 @@ export function CommutePlanner() {
       return;
     }
     if (!pinDraft.id && userPins.length >= maxUserPins) {
-      setPinFormError("You have reached the 50-pin limit. Remove a saved pin before adding another.");
+      setPinFormError(
+        "You have reached the 50-pin limit. Remove a saved pin before adding another.",
+      );
       return;
     }
     if (pinDraft.id && !userPins.some((pin) => pin.id === pinDraft.id)) {
-      setPinFormError("This pin no longer exists. Close this dialog and try again.");
+      setPinFormError(
+        "This pin no longer exists. Close this dialog and try again.",
+      );
       return;
     }
 
@@ -534,20 +582,20 @@ export function CommutePlanner() {
       text,
     };
     const nextPins = pinDraft.id
-      ? userPins.map((existing) => existing.id === pin.id ? pin : existing)
+      ? userPins.map((existing) => (existing.id === pin.id ? pin : existing))
       : [...userPins, pin];
     if (persistPins(nextPins)) closePinEditor();
-    else setPinFormError("Map pins could not be saved. Check browser storage and try again.");
+    else
+      setPinFormError(
+        "Map pins could not be saved. Check browser storage and try again.",
+      );
   }
 
-  function plan(origin: Stop | null, destination: Stop | null, preferred?: Route["id"]) {
-=======
   function plan(
     origin: Stop | null,
     destination: Stop | null,
     preferred?: Route["id"],
   ) {
->>>>>>> 178e8e12a1e7bc1068f84551a354c5f5ddcc5060
     if (!origin || !destination) {
       setError(origin ? "Choose a destination." : "Choose a starting point.");
       return;
@@ -594,6 +642,7 @@ export function CommutePlanner() {
                 alt="sakay_iloilo_logo"
                 width={40}
                 height={40}
+                unoptimized
               />
             </span>
             Sakay <b>Iloilo</b>
@@ -741,6 +790,7 @@ export function CommutePlanner() {
                         </Button>
                       ))}
                     </div>
+                    <TripEstimates rides={trip.options[option]} />
                     <p className="transfer-label">
                       {trip.options[option].length === 1
                         ? "Direct ride"
@@ -867,187 +917,6 @@ export function CommutePlanner() {
                     </Button>
                   ))}
                 </div>
-<<<<<<< HEAD
-                <TripEstimates rides={trip.options[option]} />
-                <p className="transfer-label">{trip.options[option].length === 1 ? "Direct ride" : "Transfer near " + nameOf(trip.options[option][0].to)}</p>
-                <ol className="ride-steps">{trip.options[option].map((ride, index, all) => (
-                  <RouteStep key={ride.route.id} ride={ride} index={index} total={all.length} />
-                ))}</ol>
-              </>
-            ) : <p className="empty-trip">No public transport match in our guide. Ask at a local terminal or show a metered taxi driver your destination. <a href={landmarkMap(trip.to)} target="_blank" rel="noopener">Open destination in Maps</a></p>}
-          </section>}
-        </Card>
-
-        <Card className="map-card" id="routes" aria-labelledby="route-map-title">
-          <div className="map-header">
-            <div className="panel-title"><span className="panel-icon"><Navigation /></span><div>
-              <h2 id="route-map-title">Iloilo route map</h2>
-              <p aria-live="polite">{activeRide ? nameOf(activeRide[0].from) + " → " + nameOf(activeRide.at(-1)!.to)
-                : selectedRoute ? routeLabel(selectedRoute) + " · " + selectedRoute.title : routes.length + " mapped routes"}</p>
-            </div></div>
-            {mapAvailable && <div className="map-actions">
-              {showMotion && <Button type="button" size="sm" variant="secondary" onClick={() => setPlaying(!playing)}>
-                {playing ? <Pause /> : <Play />} {playing ? "Pause" : "Play"} animation
-              </Button>}
-              <Button type="button" size="icon-sm" variant="outline" title="Fit route" aria-label="Fit route"
-                onClick={() => setFitRequest((count) => count + 1)}><Maximize /></Button>
-            </div>}
-          </div>
-          <div className="map-filters">
-            {mapAvailable && <Select value={basemap} onValueChange={(value) => {
-              const next = basemaps.find((item) => item.id === value);
-              if (next) setBasemap(next.id);
-            }}>
-              <SelectTrigger aria-label="Map style" className="basemap-select">
-                <span>Map style</span>
-                <SelectValue>{basemaps.find((item) => item.id === basemap)?.label}</SelectValue>
-              </SelectTrigger>
-              <SelectContent alignItemWithTrigger={false}>
-                {basemaps.map(({ id, label }) => <SelectItem key={id} value={id}>{label}</SelectItem>)}
-              </SelectContent>
-            </Select>}
-            {trip?.options.length ? <div className="map-mode" role="group" aria-label="Map view">
-              {modeItems.map((item) => (
-                <Button key={item.value} size="sm" type="button" variant={mode === item.value ? "secondary" : "ghost"}
-                  aria-pressed={mode === item.value} onClick={() => setMode(item.value as typeof mode)}>{item.label}</Button>
-              ))}
-            </div> : null}
-            {mode === "explore" && <>
-              <Select value={selectedRoute === null ? "all" : String(selectedRoute.id)}
-                onValueChange={(value) => pickRoute(routes.find((route) => String(route.id) === value) ?? null)}>
-                <SelectTrigger aria-label="Choose a route" className="route-select">
-                  <SelectValue>{selectedRoute ? routeLabel(selectedRoute) : "All mapped routes"}</SelectValue>
-                </SelectTrigger>
-                <SelectContent alignItemWithTrigger={false}>
-                  <SelectItem value="all">All mapped routes</SelectItem>
-                  {routes.map((route) => (
-                    <SelectItem key={route.id} value={String(route.id)}>{routeLabel(route)} · {route.title}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              {selectedRoute && <Select value={direction === null ? "both" : String(direction)}
-                onValueChange={(value) => setDirection(value === null || value === "both" ? null : Number(value))}>
-                <SelectTrigger aria-label="Direction" className="direction-select">
-                  <SelectValue>{direction === null ? "Both directions" : "Toward " + selectedRoute.trips[direction][0]}</SelectValue>
-                </SelectTrigger>
-                <SelectContent alignItemWithTrigger={false}>
-                  <SelectItem value="both">Both directions</SelectItem>
-                  {selectedRoute.trips.map(([heading], index) => (
-                    <SelectItem key={heading} value={String(index)}>Toward {heading}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>}
-            </>}
-          </div>
-          <div className="personal-pin-tools">
-            <div className="personal-pin-tools-heading">
-              <div><strong>My map pins</strong><small>Save places with a short note.</small></div>
-              <span aria-live="polite">
-                {pinsReady ? `${userPins.length} / ${maxUserPins} saved` : "Loading saved pins…"}
-              </span>
-            </div>
-            <Button type="button" variant={placingPin ? "secondary" : "outline"} className="personal-pin-add"
-              aria-pressed={placingPin} disabled={!pinsReady || !mapAvailable || userPins.length >= maxUserPins}
-              onClick={togglePinPlacement}>
-              {placingPin ? <X /> : <MapPin />}
-              {placingPin ? "Cancel placement" : "Add a pin"}
-            </Button>
-            {placingPin && <p className="pin-placement-hint" role="status">Click anywhere on the map to place your pin.</p>}
-            {pinsReady && userPins.length >= maxUserPins && (
-              <p className="pin-placement-hint">Pin limit reached. Remove a saved pin to add another.</p>
-            )}
-            {pinError && <p className="pin-error" role="alert">{pinError}</p>}
-          </div>
-          <CommuteMap
-            basemap={basemap}
-            drawing={drawing}
-            playing={playing && showMotion}
-            fitRequest={fitRequest}
-            userPins={userPins}
-            placingPin={placingPin}
-            onPlacePin={openNewPin}
-            onEditPin={openExistingPin}
-            onRemovePin={removePin}
-            onRoutePick={mode === "explore" && !selectedRoute ? pickRoute : undefined}
-            onUnavailable={() => setMapAvailable(false)} />
-          <div className="map-footer">
-            <ul className="map-legend" aria-label="Map legend">
-              {activeRide || selectedRoute ? drawing.lines.map((line) => (
-                <li key={line.id}><span className={line.dashed ? "map-swatch dashed" : "map-swatch"} style={{ color: line.color }} />
-                  {activeRide ? routeLabel(line.route) : "Toward " + line.direction}</li>
-              )) : routes.map((route) => (
-                <li key={route.id}><span className="map-swatch" style={{ color: routeColor(route) }} />{routeLabel(route)}</li>
-              ))}
-            </ul>
-            {activeRide && <ol className="map-pin-list">
-              {drawing.markers.filter(({ number }) => number).map(({ stop, title, number }) => (
-                <li key={stop}><a href={landmarkMap(stop)} target="_blank" rel="noopener">{number}. {title} {nameOf(stop)} <ExternalLink /></a></li>
-              ))}
-            </ol>}
-            <p>Paths are approximate. Confirm the signboard and loading area with the driver.</p>
-            {mapAvailable && basemap === "osm-3d" && <p>Zoom in to see 3D buildings where mapped.</p>}
-            {mapAvailable && basemap === "carto" && <p className="basemap-credit">
-              <a href="https://github.com/openmaptiles/positron-gl-style#license" target="_blank" rel="noopener">
-                CARTO Positron design, adapted by OpenMapTiles
-              </a>
-            </p>}
-          </div>
-          <Dialog open={Boolean(pinDraft)} onOpenChange={(open) => { if (!open) closePinEditor(); }}>
-            {pinDraft && <DialogContent className="personal-pin-dialog">
-              <form className="personal-pin-form" onSubmit={savePin}>
-                <DialogTitle>{pinDraft.id ? "Edit map pin" : "Add a map pin"}</DialogTitle>
-                <DialogDescription>Choose an icon and add a note of up to {maxPinTextLength} characters.</DialogDescription>
-                <div className="pin-type-picker" role="group" aria-label="Pin icon">
-                  {userPinTypes.map(({ id, label }) => {
-                    const Icon = userPinIcons[id];
-                    return (
-                      <Button key={id} type="button" size="sm" variant={pinType === id ? "secondary" : "outline"}
-                        aria-pressed={pinType === id} onClick={() => setPinType(id)}>
-                        <Icon /> {label}
-                      </Button>
-                    );
-                  })}
-                </div>
-                <div>
-                  <label className="field-label" htmlFor="personal-pin-note">Note</label>
-                  <Input id="personal-pin-note" value={pinText} maxLength={maxPinTextLength}
-                    aria-describedby="personal-pin-count" aria-invalid={Boolean(pinFormError)}
-                    placeholder="Add a short place note" onChange={(event) => {
-                      setPinText(event.target.value);
-                      setPinFormError("");
-                    }} />
-                  <p className="pin-character-count" id="personal-pin-count">
-                    {pinText.length} / {maxPinTextLength} characters
-                  </p>
-                </div>
-                {pinFormError && <p className="form-error" role="alert">{pinFormError}</p>}
-                <DialogFooter>
-                  <Button type="button" variant="outline" onClick={closePinEditor}>Cancel</Button>
-                  <Button type="submit" disabled={!pinText.trim()}>
-                    {pinDraft.id ? "Save changes" : "Save pin"}
-                  </Button>
-                </DialogFooter>
-              </form>
-            </DialogContent>}
-          </Dialog>
-        </Card>
-      </div>
-
-      <JeepneyDirectory onPlan={plan} onMapRoute={(route) => {
-        pickRoute(route);
-        document.getElementById("routes")?.scrollIntoView({ block: "start" });
-      }} />
-
-      <section className="info-section guide" id="guide" aria-labelledby="guide-title">
-        <div className="panel-title"><span className="panel-icon"><BookOpen /></span><div>
-          <h2 id="guide-title">First time riding?</h2><p>A few local tips for getting around Iloilo.</p>
-        </div></div>
-        <div className="guide-grid">
-          {guide.map(([title, copy], index) => {
-            const Icon = [BusFront, LocateFixed, MapPin][index];
-            return <article key={title}><Icon /><h3>{title}</h3><p>{copy}</p></article>;
-          })}
-=======
               ) : null}
               {mode === "explore" && (
                 <>
@@ -1072,10 +941,7 @@ export function CommutePlanner() {
                           : "All mapped routes"}
                       </SelectValue>
                     </SelectTrigger>
-                    <SelectContent
-                      alignItemWithTrigger={false}
-                      className="w-fit"
-                    >
+                    <SelectContent alignItemWithTrigger={false}>
                       <SelectItem value="all">All mapped routes</SelectItem>
                       {routes.map((route) => (
                         <SelectItem key={route.id} value={String(route.id)}>
@@ -1105,10 +971,7 @@ export function CommutePlanner() {
                             : "Toward " + selectedRoute.trips[direction][0]}
                         </SelectValue>
                       </SelectTrigger>
-                      <SelectContent
-                        alignItemWithTrigger={false}
-                        className="w-fit"
-                      >
+                      <SelectContent alignItemWithTrigger={false}>
                         <SelectItem value="both">Both directions</SelectItem>
                         {selectedRoute.trips.map(([heading], index) => (
                           <SelectItem key={heading} value={String(index)}>
@@ -1121,11 +984,57 @@ export function CommutePlanner() {
                 </>
               )}
             </div>
+            <div className="personal-pin-tools">
+              <div className="personal-pin-tools-heading">
+                <div>
+                  <strong>My map pins</strong>
+                  <small>Save places with a short note.</small>
+                </div>
+                <span aria-live="polite">
+                  {pinsReady
+                    ? `${userPins.length} / ${maxUserPins} saved`
+                    : "Loading saved pins…"}
+                </span>
+              </div>
+              <Button
+                type="button"
+                variant={placingPin ? "secondary" : "outline"}
+                className="personal-pin-add"
+                aria-pressed={placingPin}
+                disabled={
+                  !pinsReady || !mapAvailable || userPins.length >= maxUserPins
+                }
+                onClick={togglePinPlacement}
+              >
+                {placingPin ? <X /> : <MapPin />}
+                {placingPin ? "Cancel placement" : "Add a pin"}
+              </Button>
+              {placingPin && (
+                <p className="pin-placement-hint" role="status">
+                  Click anywhere on the map to place your pin.
+                </p>
+              )}
+              {pinsReady && userPins.length >= maxUserPins && (
+                <p className="pin-placement-hint">
+                  Pin limit reached. Remove a saved pin to add another.
+                </p>
+              )}
+              {pinError && (
+                <p className="pin-error" role="alert">
+                  {pinError}
+                </p>
+              )}
+            </div>
             <CommuteMap
               basemap={basemap}
               drawing={drawing}
               playing={playing && showMotion}
               fitRequest={fitRequest}
+              userPins={userPins}
+              placingPin={placingPin}
+              onPlacePin={openNewPin}
+              onEditPin={openExistingPin}
+              onRemovePin={removePin}
               onRoutePick={
                 mode === "explore" && !selectedRoute ? pickRoute : undefined
               }
@@ -1193,10 +1102,92 @@ export function CommutePlanner() {
                 </p>
               )}
             </div>
+            <Dialog
+              open={Boolean(pinDraft)}
+              onOpenChange={(open) => {
+                if (!open) closePinEditor();
+              }}
+            >
+              {pinDraft && (
+                <DialogContent className="personal-pin-dialog">
+                  <form className="personal-pin-form" onSubmit={savePin}>
+                    <DialogTitle>
+                      {pinDraft.id ? "Edit map pin" : "Add a map pin"}
+                    </DialogTitle>
+                    <DialogDescription>
+                      Choose an icon and add a note of up to {maxPinTextLength}{" "}
+                      characters.
+                    </DialogDescription>
+                    <div
+                      className="pin-type-picker"
+                      role="group"
+                      aria-label="Pin icon"
+                    >
+                      {userPinTypes.map(({ id, label }) => {
+                        const Icon = userPinIcons[id];
+                        return (
+                          <Button
+                            key={id}
+                            type="button"
+                            size="sm"
+                            variant={pinType === id ? "secondary" : "outline"}
+                            aria-pressed={pinType === id}
+                            onClick={() => setPinType(id)}
+                          >
+                            <Icon /> {label}
+                          </Button>
+                        );
+                      })}
+                    </div>
+                    <div>
+                      <label
+                        className="field-label"
+                        htmlFor="personal-pin-note"
+                      >
+                        Note
+                      </label>
+                      <Input
+                        id="personal-pin-note"
+                        value={pinText}
+                        maxLength={maxPinTextLength}
+                        aria-describedby="personal-pin-count"
+                        aria-invalid={Boolean(pinFormError)}
+                        placeholder="Add a short place note"
+                        onChange={(event) => {
+                          setPinText(event.target.value);
+                          setPinFormError("");
+                        }}
+                      />
+                      <p
+                        className="pin-character-count"
+                        id="personal-pin-count"
+                      >
+                        {pinText.length} / {maxPinTextLength} characters
+                      </p>
+                    </div>
+                    {pinFormError && (
+                      <p className="form-error" role="alert">
+                        {pinFormError}
+                      </p>
+                    )}
+                    <DialogFooter>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={closePinEditor}
+                      >
+                        Cancel
+                      </Button>
+                      <Button type="submit" disabled={!pinText.trim()}>
+                        {pinDraft.id ? "Save changes" : "Save pin"}
+                      </Button>
+                    </DialogFooter>
+                  </form>
+                </DialogContent>
+              )}
+            </Dialog>
           </Card>
->>>>>>> 178e8e12a1e7bc1068f84551a354c5f5ddcc5060
         </div>
-
         <JeepneyDirectory
           onPlan={plan}
           onMapRoute={(route) => {
