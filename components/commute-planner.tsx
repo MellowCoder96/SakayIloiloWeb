@@ -874,7 +874,7 @@ export function CommutePlanner({ onReady }: { onReady: () => void }) {
           </Card>
 
           <Card
-            className="map-card"
+            className="map-card sticky top-0"
             id="routes"
             aria-labelledby="route-map-title"
           >
